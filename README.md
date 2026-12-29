@@ -1,5 +1,7 @@
 # Sunum Akıcılığı Analiz Programı
 
+**Hazırlayan:** Nuri Oğulcan Yüksel - 25040306
+
 BOZ213 Nesne Tabanlı Programlama dersi final projesi. Bir sunumun ses kaydından konuşma hızını, duraksamaları ve "ııı", "şey", "yani" gibi dolgu sözcükleri bulur, kısa bir rapor çıkarır.
 
 ## Çalıştırma
