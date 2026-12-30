@@ -291,32 +291,47 @@ verimli. 9.6 10.0
 """
 
 
+def menu_goster():
+    print()
+    print("===== SUNUM ANALİZ MENÜSÜ =====")
+    print("1) Hazır örneği analiz et")
+    print("2) Ses dosyasını analiz et")
+    print("3) Çıkış")
+
+
 def secim_al():
     secim = 0
     while secim == 0:                           # [m02u02L02: doğru değer girilene kadar sor]
         try:
-            secim = int(input("1) Hazır örnek  2) Ses dosyası  Seçiminiz: "))
-            if secim not in range(1, 3):
+            secim = int(input("Seçiminiz: "))
+            if secim not in range(1, 4):
                 raise ValueError
         except ValueError:
             secim = 0
-            print("Lütfen 1 veya 2 girin!")
+            print("Lütfen 1, 2 veya 3 girin!")
     return secim
 
 
 def main():
-    if secim_al() == 1:
-        transkriptor = ElleDuzeltilmisTranskriptor()
-        kaynak = ORNEK
-    else:
-        transkriptor = WhisperTranskriptor()
-        kaynak = input("Ses dosyasının adı (örn. kayit.wav): ").strip()
+    secim = 0
+    while secim != 3:                           # 3 seçilene kadar menüye döner
+        menu_goster()
+        secim = secim_al()
+        if secim == 1:
+            transkriptor = ElleDuzeltilmisTranskriptor()
+            kaynak = ORNEK
+        elif secim == 2:
+            transkriptor = WhisperTranskriptor()
+            kaynak = input("Ses dosyasının adı (örn. kayit.wav): ").strip()
+        else:
+            print("Görüşmek üzere!")
+            continue
 
-    analizci = SunumAnalizci(transkriptor, BaglamTespitci(), GostergeHesaplayici(), RaporUretici())
-    try:
-        print(analizci.analiz_et(kaynak))
-    except KayitError as hata:
-        print("Hata:", hata)
+        analizci = SunumAnalizci(transkriptor, BaglamTespitci(), GostergeHesaplayici(), RaporUretici())
+        try:
+            print(analizci.analiz_et(kaynak))
+        except KayitError as hata:
+            print("Hata:", hata)
 
 
 if __name__ == '__main__':
