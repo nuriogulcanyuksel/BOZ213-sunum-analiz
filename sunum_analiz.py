@@ -225,6 +225,25 @@ class GostergeHesaplayici:
 
 # ---------- 7. RAPOR ----------
 
+def oneri_ver(hiz, siklik):
+    """Hıza ve dolgu sıklığına göre öneri listesi döndürür."""
+    # Sınırlar geçicidir, pilot kayıtlarla güncellenecek.
+    oneriler = []
+    if hiz > 160:
+        oneriler.append("Hızlı konuşmuşsun, biraz yavaşla.")
+    elif hiz < 100:
+        oneriler.append("Yavaş konuşmuşsun, daha çok prova yap.")
+    else:
+        oneriler.append("Konuşma hızın uygun.")
+    if siklik == 0:
+        oneriler.append("Hiç dolgu sözcük kullanmamışsın, tebrikler.")
+    elif siklik <= 5:
+        oneriler.append("Dolgu sözcük kullanımın az.")
+    else:
+        oneriler.append("Dolgu sözcükleri sık kullanmışsın, yerine kısaca sus.")
+    return oneriler
+
+
 class Rapor:
     def __init__(self, sure, hiz, artikulasyon, siklik, duraksama, dolgular):
         self.__sure = int(sure)
@@ -233,21 +252,6 @@ class Rapor:
         self.__siklik = siklik
         self.__duraksama = duraksama
         self.__dolgular = dolgular
-
-    def __oneri(self):
-        # Sınırlar geçicidir, pilot kayıtlarla güncellenecek.
-        oneriler = []
-        if self.__hiz > 160:
-            oneriler.append("Hızlı konuşmuşsun, biraz yavaşla.")
-        elif self.__hiz < 100:
-            oneriler.append("Yavaş konuşmuşsun, daha çok prova yap.")
-        else:
-            oneriler.append("Konuşma hızın uygun.")
-        if self.__siklik > 5:
-            oneriler.append("Dolgu sözcükleri sık kullanmışsın, yerine kısaca sus.")
-        else:
-            oneriler.append("Dolgu sözcük kullanımın az.")
-        return oneriler
 
     def __dolgu_say(self):
         """Her dolgunun kaç kez geçtiğini sayar: {'şey': 2, 'ııı': 1}"""
@@ -277,7 +281,7 @@ class Rapor:
             satirlar.append(satir("  yok"))
         satirlar.append(cizgi('╠', '╣'))
         satirlar.append(satir("ÖNERİ"))
-        for oneri in self.__oneri():
+        for oneri in oneri_ver(self.__hiz, self.__siklik):
             satirlar.append(satir("  - " + oneri))
         satirlar.append(cizgi('╚', '╝'))
         return '\n'.join(satirlar)              # [m02u02L04 join]

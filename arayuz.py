@@ -6,7 +6,7 @@ from tkinter import filedialog
 
 from ornekler import ORNEKLER
 from sunum_analiz import (BaglamTespitci, ElleDuzeltilmisTranskriptor,
-                          GostergeHesaplayici, KayitError, WhisperTranskriptor)
+                          GostergeHesaplayici, KayitError, WhisperTranskriptor, oneri_ver)
 
 LACIVERT = '#14213D'
 KOYU = '#1D2D50'
@@ -67,8 +67,11 @@ class Pencere(tk.Tk):
         for kart in [self.__hiz, self.__artikulasyon, self.__siklik, self.__duraksama]:
             kart.pack(side='left', padx=(0, 12))
 
+        self.__oneri = tk.Label(self, text='', bg=LACIVERT, fg=TURUNCU, font=(YAZI, 13, 'bold'))
+        self.__oneri.pack(anchor='w', pady=(16, 0))
+
         tk.Label(self, text='Metin (turuncu olanlar dolgu)', bg=LACIVERT, fg=GRI,
-                 font=(YAZI, 11)).pack(anchor='w', pady=(20, 6))
+                 font=(YAZI, 11)).pack(anchor='w', pady=(12, 6))
         self.__metin = tk.Text(self, height=7, width=1, bg=KOYU, fg=ACIK, font=(YAZI, 13), wrap='word',
                                relief='flat', highlightthickness=0, padx=16, pady=12, state='disabled')
         self.__metin.tag_config('dolgu', background=TURUNCU, foreground=LACIVERT)
@@ -100,6 +103,8 @@ class Pencere(tk.Tk):
         except KayitError as hata:
             self.__durum.config(text='Hata: ' + str(hata))
             return
+        oneriler = oneri_ver(hesap.konusma_hizi(kelimeler), hesap.dolgu_sikligi(kelimeler, dolgular))
+        self.__oneri.config(text=' '.join(oneriler))
         self.__metni_yaz(kelimeler, dolgular)
         self.__durum.config(text=str(len(kelimeler)) + ' kelime, ' + str(len(dolgular)) + ' dolgu bulundu.')
 
