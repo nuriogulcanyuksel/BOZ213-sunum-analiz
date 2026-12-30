@@ -28,6 +28,28 @@ def iki_basamak(sayi):                  # [m02u03L03 two_digits]
     return s
 
 
+GENISLIK = 60                           # çerçevenin iç genişliği (karakter)
+
+
+def cizgi(sol, sag):
+    return sol + '═' * (GENISLIK + 2) + sag
+
+
+def satir(metin=''):
+    """Metni çerçevenin içine yerleştirir, sağını boşlukla doldurur."""
+    return '║ ' + metin.ljust(GENISLIK) + ' ║'
+
+
+def baslik(metin):
+    return [cizgi('╔', '╗'), satir(metin.center(GENISLIK)), cizgi('╠', '╣')]
+
+
+def cubuk(deger, en_cok):
+    """20 karakterlik çubuk: cubuk(50, 100) yarısı dolu çizer."""
+    dolu = min(20, int(deger / en_cok * 20))
+    return '█' * dolu + '░' * (20 - dolu)
+
+
 # ---------- 3. KELİME ----------
 
 class Kelime:                           # [m02u03L05 Point: gizli alan + get metotları]
@@ -212,32 +234,51 @@ class Rapor:
 
     def __oneri(self):
         # Sınırlar geçicidir, pilot kayıtlarla güncellenecek.
+        oneriler = []
         if self.__hiz > 160:
-            oneri = "Hızlı konuşmuşsun, biraz yavaşla. "
+            oneriler.append("Hızlı konuşmuşsun, biraz yavaşla.")
         elif self.__hiz < 100:
-            oneri = "Yavaş konuşmuşsun, daha çok prova yap. "
+            oneriler.append("Yavaş konuşmuşsun, daha çok prova yap.")
         else:
-            oneri = "Konuşma hızın uygun. "
+            oneriler.append("Konuşma hızın uygun.")
         if self.__siklik > 5:
-            oneri += "Dolgu sözcükleri sık kullanmışsın, yerine kısaca sus."
+            oneriler.append("Dolgu sözcükleri sık kullanmışsın, yerine kısaca sus.")
         else:
-            oneri += "Dolgu sözcük kullanımın az."
-        return oneri
+            oneriler.append("Dolgu sözcük kullanımın az.")
+        return oneriler
+
+    def __dolgu_say(self):
+        """Her dolgunun kaç kez geçtiğini sayar: {'şey': 2, 'ııı': 1}"""
+        sayac = {}                              # sözlük (dict)
+        for d in self.__dolgular:
+            metin = yalinlastir(str(d))
+            sayac[metin] = sayac.get(metin, 0) + 1
+        return sayac
+
+    def __olcum(self, ad, deger, birim, en_cok):
+        yazi = str(round(deger, 1)) + ' ' + birim
+        return satir(ad.ljust(20) + yazi.ljust(18) + cubuk(deger, en_cok))
 
     def __str__(self):                          # print(rapor) bunu çağırır
-        dolgular = []
-        for d in self.__dolgular:
-            dolgular.append(yalinlastir(str(d)))
-        return '\n'.join([                      # [m02u02L04 join]
-            "=== SUNUM AKICILIĞI RAPORU ===",
-            "Süre              : " + iki_basamak(self.__sure // 60) + ":" + iki_basamak(self.__sure % 60),
-            "Konuşma hızı      : " + str(round(self.__hiz, 1)) + " kelime/dk",
-            "Artikülasyon hızı : " + str(round(self.__artikulasyon, 1)) + " kelime/dk",
-            "Dolgu sıklığı     : 100 kelimede " + str(round(self.__siklik, 1)),
-            "Duraksama oranı   : %" + str(round(self.__duraksama, 1)),
-            "Bulunan dolgular  : " + (', '.join(dolgular) or 'yok'),
-            "Öneri             : " + self.__oneri(),
-        ])
+        satirlar = baslik("SUNUM AKICILIĞI RAPORU")
+        satirlar.append(satir("Süre".ljust(20) + iki_basamak(self.__sure // 60) + ":" + iki_basamak(self.__sure % 60)))
+        satirlar.append(self.__olcum("Konuşma hızı", self.__hiz, "kelime/dk", 200))
+        satirlar.append(self.__olcum("Artikülasyon hızı", self.__artikulasyon, "kelime/dk", 200))
+        satirlar.append(self.__olcum("Dolgu sıklığı", self.__siklik, "/ 100 kelime", 20))
+        satirlar.append(self.__olcum("Duraksama oranı", self.__duraksama, "%", 100))
+        satirlar.append(cizgi('╠', '╣'))
+        satirlar.append(satir("BULUNAN DOLGULAR"))
+        sayac = self.__dolgu_say()
+        for metin in sayac:
+            satirlar.append(satir("  " + metin.ljust(18) + str(sayac[metin]) + " kez"))
+        if len(sayac) == 0:
+            satirlar.append(satir("  yok"))
+        satirlar.append(cizgi('╠', '╣'))
+        satirlar.append(satir("ÖNERİ"))
+        for oneri in self.__oneri():
+            satirlar.append(satir("  - " + oneri))
+        satirlar.append(cizgi('╚', '╝'))
+        return '\n'.join(satirlar)              # [m02u02L04 join]
 
 
 class RaporUretici:
@@ -292,11 +333,14 @@ verimli. 9.6 10.0
 
 
 def menu_goster():
-    print()
-    print("===== SUNUM ANALİZ MENÜSÜ =====")
-    print("1) Hazır örneği analiz et")
-    print("2) Ses dosyasını analiz et")
-    print("3) Çıkış")
+    satirlar = baslik("SUNUM AKICILIĞI ANALİZ PROGRAMI")
+    satirlar.append(satir())
+    satirlar.append(satir("  [1]  Hazır örneği analiz et"))
+    satirlar.append(satir("  [2]  Ses dosyasını analiz et"))
+    satirlar.append(satir("  [3]  Çıkış"))
+    satirlar.append(satir())
+    satirlar.append(cizgi('╚', '╝'))
+    print('\n' + '\n'.join(satirlar))
 
 
 def secim_al():
