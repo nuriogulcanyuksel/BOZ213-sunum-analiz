@@ -8,7 +8,7 @@ BOZ213 Nesne Tabanlı Programlama dersi final projesi. Bir sunumun ses kaydında
 
     python sunum_analiz.py
 
-- `1`: Hazır örneği analiz eder. Kurulum gerekmez.
+- `1`: Dört hazır örnekten birini analiz eder. Kurulum gerekmez.
 - `2`: Ses dosyasını analiz eder. Önce `pip install -r requirements.txt` çalıştırılmalıdır. İlk kullanımda Whisper modeli internetten iner (yaklaşık 500 MB).
 - `3`: Programdan çıkar.
 
@@ -32,6 +32,6 @@ Pencereli arayüz için:
 
 - Hız sınırları (100 ve 160 kelime/dk) geçicidir, bilimsel norm değildir.
 - Whisper "ııı", "eee" seslerini her zaman yazmayabilir.
-- Hazır örnekteki veriler uydurmadır.
+- Hazır örneklerdeki veriler uydurmadır.
 
 Sesi metne çevirmek için [faster-whisper](https://github.com/SYSTRAN/faster-whisper) kullanılmıştır.

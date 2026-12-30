@@ -4,7 +4,8 @@
 import tkinter as tk
 from tkinter import filedialog
 
-from sunum_analiz import (ORNEK, BaglamTespitci, ElleDuzeltilmisTranskriptor,
+from ornekler import ORNEKLER
+from sunum_analiz import (BaglamTespitci, ElleDuzeltilmisTranskriptor,
                           GostergeHesaplayici, KayitError, WhisperTranskriptor)
 
 LACIVERT = '#14213D'
@@ -47,9 +48,13 @@ class Pencere(tk.Tk):
         self.__durum = tk.Label(self, text='Başlamak için bir seçenek seçin.', bg=LACIVERT, fg=GRI, font=(YAZI, 11))
         self.__durum.pack(anchor='w', pady=(0, 16))
 
+        ornekler = tk.Frame(self, bg=LACIVERT)
+        ornekler.pack(anchor='w', pady=(0, 10))
+        for ad in ORNEKLER:                     # her örnek için bir buton
+            self.__buton(ornekler, ad, lambda secilen=ad: self.ornek_analiz(secilen), TURUNCU, LACIVERT)
+
         butonlar = tk.Frame(self, bg=LACIVERT)
         butonlar.pack(anchor='w', pady=(0, 20))
-        self.__buton(butonlar, 'Hazır örnek', self.ornek_analiz, TURUNCU, LACIVERT)
         self.__buton(butonlar, 'Ses dosyası seç', self.ses_analiz, '#33476E', ACIK)
         self.__buton(butonlar, 'Çıkış', self.destroy, KOYU, GRI)
 
@@ -70,11 +75,11 @@ class Pencere(tk.Tk):
         self.__metin.pack(fill='x')
 
     def __buton(self, ust, yazi, komut, zemin, renk):
-        tk.Button(ust, text=yazi, command=komut, bg=zemin, fg=renk, activebackground=ACIK, relief='flat', highlightthickness=0,
-                  font=(YAZI, 12, 'bold'), padx=20, pady=8, cursor='hand2').pack(side='left', padx=(0, 12))
+        tk.Button(ust, text=yazi, command=komut, bg=zemin, fg=renk, activebackground=ACIK,
+                  relief='flat', highlightthickness=0, font=(YAZI, 12, 'bold'), padx=20, pady=8, cursor='hand2').pack(side='left', padx=(0, 12))
 
-    def ornek_analiz(self):
-        self.__analiz(ElleDuzeltilmisTranskriptor(), ORNEK)
+    def ornek_analiz(self, ad):
+        self.__analiz(ElleDuzeltilmisTranskriptor(), ORNEKLER[ad])
 
     def ses_analiz(self):
         dosya = filedialog.askopenfilename(filetypes=[('Ses dosyası', '*.wav *.mp3 *.m4a')])

@@ -2,6 +2,8 @@
 # Akış: ses -> metin -> dolgular -> hesap -> rapor
 # "[m02...]" notları, aynı yapının kullanıldığı ders labını gösterir.
 
+from ornekler import ORNEK, ORNEKLER      # kendi yazdığım modül
+
 
 # ---------- 1. HATALAR ----------
 
@@ -308,34 +310,10 @@ class SunumAnalizci:                            # [m02u03L06 Triangle: başka ne
 
 # ---------- 9. PROGRAM ----------
 
-# Uydurma örnek: kelime başlangıç bitiş
-ORNEK = """
-Merhaba, 0.0 0.5
-bugün 0.6 0.9
-size 1.0 1.2
-şey 2.0 2.3
-projemizi 2.4 2.9
-anlatacağım. 3.0 3.6
-Her 4.4 4.6
-şey 4.7 4.9
-sesle 5.0 5.3
-başlıyor. 5.4 5.9
-Iıı, 6.0 6.4
-yani 6.5 6.8
-program 6.9 7.3
-sayıyor. 7.4 7.9
-Maliyet 8.0 8.4
-düştü, 8.5 8.8
-yani 8.9 9.1
-proje 9.2 9.5
-verimli. 9.6 10.0
-"""
-
-
 def menu_goster():
     satirlar = baslik("SUNUM AKICILIĞI ANALİZ PROGRAMI")
     satirlar.append(satir())
-    satirlar.append(satir("  [1]  Hazır örneği analiz et"))
+    satirlar.append(satir("  [1]  Hazır örnekleri analiz et"))
     satirlar.append(satir("  [2]  Ses dosyasını analiz et"))
     satirlar.append(satir("  [3]  Çıkış"))
     satirlar.append(satir())
@@ -356,6 +334,21 @@ def secim_al():
     return secim
 
 
+def ornek_sec():
+    adlar = list(ORNEKLER)                      # sözlüğün anahtarları: örnek adları
+    print()
+    for i in range(len(adlar)):
+        print("  " + str(i + 1) + ") " + adlar[i])
+    try:
+        no = int(input("Örnek numarası: "))
+        if no not in range(1, len(adlar) + 1):
+            raise ValueError
+        return ORNEKLER[adlar[no - 1]]
+    except ValueError:
+        print("Geçersiz numara, ilk örnek açılıyor.")
+        return ORNEK
+
+
 def main():
     secim = 0
     while secim != 3:                           # 3 seçilene kadar menüye döner
@@ -363,7 +356,7 @@ def main():
         secim = secim_al()
         if secim == 1:
             transkriptor = ElleDuzeltilmisTranskriptor()
-            kaynak = ORNEK
+            kaynak = ornek_sec()
         elif secim == 2:
             transkriptor = WhisperTranskriptor()
             kaynak = input("Ses dosyasının adı (örn. kayit.wav): ").strip()
