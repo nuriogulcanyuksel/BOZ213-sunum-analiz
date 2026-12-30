@@ -12,6 +12,10 @@ BOZ213 Nesne Tabanlı Programlama dersi final projesi. Bir sunumun ses kaydında
 - `2`: Ses dosyasını analiz eder. Önce `pip install -r requirements.txt` çalıştırılmalıdır. İlk kullanımda Whisper modeli internetten iner (yaklaşık 500 MB).
 - `3`: Programdan çıkar.
 
+Pencereli arayüz için:
+
+    python arayuz.py
+
 ## Sınıflar
 
 | Sınıf | Görevi |
