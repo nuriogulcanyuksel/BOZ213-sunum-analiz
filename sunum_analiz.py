@@ -225,8 +225,8 @@ class GostergeHesaplayici:
 
 # ---------- 7. RAPOR ----------
 
-def oneri_ver(hiz, siklik):
-    """Hıza ve dolgu sıklığına göre öneri listesi döndürür."""
+def oneri_ver(hiz, siklik, duraksama):
+    """Hıza, dolgu sıklığına ve duraksamaya göre öneri listesi döndürür."""
     # Sınırlar geçicidir, pilot kayıtlarla güncellenecek.
     oneriler = []
     if hiz > 160:
@@ -239,8 +239,10 @@ def oneri_ver(hiz, siklik):
         oneriler.append("Hiç dolgu sözcük kullanmamışsın, tebrikler.")
     elif siklik <= 5:
         oneriler.append("Dolgu sözcük kullanımın az.")
+    elif duraksama > 25:
+        oneriler.append("Dolgu ve duraksaman fazla, konuya biraz daha çalış.")
     else:
-        oneriler.append("Dolgu sözcükleri sık kullanmışsın, yerine kısaca sus.")
+        oneriler.append("Dolgu sözcüğün fazla, yerine kısa bir nefes al.")
     return oneriler
 
 
@@ -281,7 +283,7 @@ class Rapor:
             satirlar.append(satir("  yok"))
         satirlar.append(cizgi('╠', '╣'))
         satirlar.append(satir("ÖNERİ"))
-        for oneri in oneri_ver(self.__hiz, self.__siklik):
+        for oneri in oneri_ver(self.__hiz, self.__siklik, self.__duraksama):
             satirlar.append(satir("  - " + oneri))
         satirlar.append(cizgi('╚', '╝'))
         return '\n'.join(satirlar)              # [m02u02L04 join]

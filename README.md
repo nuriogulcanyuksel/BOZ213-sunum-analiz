@@ -30,7 +30,7 @@ Pencereli arayüz için:
 
 ## Sınırlılıklar
 
-- Hız (100 ve 160 kelime/dk) ve dolgu (100 kelimede 5) sınırları geçicidir, bilimsel norm değildir.
+- Hız (100 ve 160 kelime/dk), dolgu (100 kelimede 5) ve duraksama (%25) sınırları geçicidir, bilimsel norm değildir.
 - Whisper "ııı", "eee" seslerini her zaman yazmayabilir.
 - Hazır örneklerdeki veriler uydurmadır.
 

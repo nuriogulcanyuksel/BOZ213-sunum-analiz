@@ -103,7 +103,8 @@ class Pencere(tk.Tk):
         except KayitError as hata:
             self.__durum.config(text='Hata: ' + str(hata))
             return
-        oneriler = oneri_ver(hesap.konusma_hizi(kelimeler), hesap.dolgu_sikligi(kelimeler, dolgular))
+        oneriler = oneri_ver(hesap.konusma_hizi(kelimeler), hesap.dolgu_sikligi(kelimeler, dolgular),
+                             hesap.duraksama_orani(kelimeler))
         self.__oneri.config(text=' '.join(oneriler))
         self.__metni_yaz(kelimeler, dolgular)
         self.__durum.config(text=str(len(kelimeler)) + ' kelime, ' + str(len(dolgular)) + ' dolgu bulundu.')
